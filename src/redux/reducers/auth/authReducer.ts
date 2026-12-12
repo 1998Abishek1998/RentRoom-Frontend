@@ -1,33 +1,45 @@
 import { LOGIN_SUCCESS, AUTH_ERROR, USER_LOADED, LOG_OUT } from '../../actions/Auth/actionTypes';
-import { clearStorage, setLocalStorage } from '../../../utils/localStorage';
+import { clearStorage, getLocalStorage, setLocalStorage } from '../../../utils/localStorage';
 import { ACCESS_TOKEN } from '../../../configs/constants';
 
-const initialState = {
-  isAuthenticated: false,
+interface AuthState {
+  isAuthenticated: boolean;
+  token: string | null;
+  user: any;
+  error: string | null;
+}
+
+// Read once at startup so a reload keeps the user logged in
+const savedToken: string | null = getLocalStorage(ACCESS_TOKEN);
+
+const initialState: AuthState = {
+  isAuthenticated: !!savedToken,
+  token: savedToken,
   user: null,
-  loading: true,
   error: null,
 };
 
-const AuthReducer = (state = initialState, action: Action) => {
+const AuthReducer = (state = initialState, action: Action): AuthState => {
   const { type, payload } = action;
 
   switch (type) {
-    case LOGIN_SUCCESS:
-        setLocalStorage(ACCESS_TOKEN, payload.accessToken)
+    // payload is the login/signup response data: the user's fields plus `token`
+    case LOGIN_SUCCESS: {
+      const { token, ...user } = payload;
+      setLocalStorage(ACCESS_TOKEN, token)
       return {
         ...state,
         isAuthenticated: true,
-        loading: false,
-        user: payload.user,
+        token,
+        user,
         error: null,
       };
+    }
 
     case USER_LOADED:
       return {
         ...state,
         isAuthenticated: true,
-        loading: false,
         user: payload,
         error: null,
       };
@@ -38,9 +50,9 @@ const AuthReducer = (state = initialState, action: Action) => {
       return {
         ...state,
         isAuthenticated: false,
+        token: null,
         user: null,
-        loading: false,
-        error: payload?.message,
+        error: payload?.message ?? null,
       };
     default:
       return state;

@@ -1,24 +1,12 @@
-/* eslint-disable react-hooks/rules-of-hooks */
-import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { getLocalStorage } from '../utils/localStorage'
-import { ACCESS_TOKEN } from '../configs/constants'
-import AppLayout from '../layouts/app-layout/AppLayout'
+import { useSelector } from 'react-redux'
+import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { RootState } from '../store'
 
-function ProtectedRoute(props: { Component: any }) {
-    const { Component } = props
-    const navigate = useNavigate()
-    
-    useEffect(() => {
-        let login = getLocalStorage(ACCESS_TOKEN)
-        if(!login) navigate('/login')
-    },[navigate])
-
-  return (
-    <AppLayout>
-      <Component/>
-    </AppLayout>
-  )
+// Renders child routes only for logged-in users; others go to /login and come back after
+function ProtectedRoute() {
+  const token = useSelector((state: RootState) => state.auth.token)
+  const { pathname } = useLocation()
+  return token ? <Outlet /> : <Navigate to="/login" replace state={{ from: pathname }} />
 }
 
 export default ProtectedRoute

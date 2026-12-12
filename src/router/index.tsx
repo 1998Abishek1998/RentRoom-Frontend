@@ -1,18 +1,29 @@
-import { createBrowserRouter } from "react-router-dom";
-import Landing from "../pages/Landing/Landing";
-import Login from "../pages/Auth/Login";
+import { createBrowserRouter, Navigate } from "react-router-dom";
+import AppLayout from "../layouts/app-layout/AppLayout";
 import ProtectedRoute from "./ProtectedRoute";
 
+// Each page is its own chunk, loaded when its route is first visited
 const router = createBrowserRouter([
     {
-        path: 'login',
-        element: <Login/>
+        element: <AppLayout />,
+        children: [
+            { path: '/', element: <Navigate to="/rooms" replace /> },
+            { path: '/login', lazy: () => import('../pages/Auth/Login').then(m => ({ Component: m.default })) },
+            {
+                lazy: () => import('../layouts/AntdLayout').then(m => ({ Component: m.default })),
+                children: [
+                    { path: '/rooms', lazy: () => import('../pages/Rooms/Rooms').then(m => ({ Component: m.default })) },
+                    {
+                        element: <ProtectedRoute />,
+                        children: [
+                            { path: '/rooms/:roomId', lazy: () => import('../pages/Rooms/RoomDetail').then(m => ({ Component: m.default })) },
+                        ],
+                    },
+                ],
+            },
+            { path: '*', element: <Navigate to="/rooms" replace /> },
+        ],
     },
-    {
-        path: '/home',
-        element: <ProtectedRoute Component={Landing}/> ,
-    },
-    
 ])
 
 export default router
