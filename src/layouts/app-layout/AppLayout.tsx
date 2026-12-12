@@ -1,52 +1,26 @@
-import React from 'react';
-import { Layout, Space } from 'antd';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link, Outlet } from 'react-router-dom';
+import { RootState } from '../../store';
+import { LOG_OUT } from '../../redux/actions/Auth/actionTypes';
 
-const { Header, Footer, Sider, Content } = Layout;
+// Plain HTML on purpose: this renders on every page, including /login, which must stay small
+const AppLayout = () => {
+  const token = useSelector((state: RootState) => state.auth.token)
+  const dispatch = useDispatch()
 
-const headerStyle: React.CSSProperties = {
-  textAlign: 'center',
-  color: '#fff',
-  height: 64,
-  paddingInline: 50,
-  lineHeight: '64px',
-  backgroundColor: '#7dbcea',
-};
-
-const contentStyle: React.CSSProperties = {
-  textAlign: 'center',
-  minHeight: 120,
-  lineHeight: '120px',
-  color: '#fff',
-  backgroundColor: '#108ee9',
-};
-
-const siderStyle: React.CSSProperties = {
-  textAlign: 'center',
-  lineHeight: '120px',
-  color: '#fff',
-  backgroundColor: '#3ba0e9',
-};
-
-const footerStyle: React.CSSProperties = {
-  textAlign: 'center',
-  color: '#fff',
-  backgroundColor: '#7dbcea',
-};
-
-const AppLayout = (props: {children: any}) => {
-
-    return (
-        <Space direction="vertical" style={{ width: '100%' }} size={[0, 48]}>    
-          <Sider style={siderStyle}>Sider</Sider>
-          <Layout>
-            <Header style={headerStyle}>Header</Header>
-            <Content style={contentStyle}>
-                {props.children}
-            </Content>
-            <Footer style={footerStyle}>Footer</Footer>
-          </Layout>
-        </Space>
-    )
+  return (
+    <>
+      <header className="app-header">
+        <Link to="/rooms" className="brand">RentRoom</Link>
+        {token
+          ? <button className="btn" onClick={() => dispatch({ type: LOG_OUT, payload: null })}>Log out</button>
+          : <Link to="/login" className="btn">Log in</Link>}
+      </header>
+      <main className="app-main">
+        <Outlet />
+      </main>
+    </>
+  )
 }
 
 export default AppLayout;
