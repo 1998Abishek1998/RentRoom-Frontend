@@ -12,9 +12,11 @@ const AppLayout = () => {
     <>
       <header className="app-header">
         <Link to="/rooms" className="brand">RentRoom</Link>
-        {token
-          ? <button className="btn" onClick={() => dispatch({ type: LOG_OUT, payload: null })}>Log out</button>
-          : <Link to="/login" className="btn">Log in</Link>}
+        <nav>
+          {token
+            ? <><Link to="/rooms/new" className="btn">List a room</Link> <button className="btn" onClick={() => dispatch({ type: LOG_OUT, payload: null })}>Log out</button></>
+            : <><Link to="/signup" className="btn">Sign up</Link> <Link to="/login" className="btn">Log in</Link></>}
+        </nav>
       </header>
       <main className="app-main">
         <Outlet />
