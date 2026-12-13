@@ -13,10 +13,13 @@ body { font-family: system-ui, sans-serif; background: #f5f5f5; color: #222; }
 .btn.primary { background: #1677ff; border-color: #1677ff; color: #fff; }
 .btn:disabled { opacity: .6; cursor: default; }
 
-.login { display: grid; gap: 16px; max-width: 360px; margin: 48px auto; padding: 24px; background: #fff; border-radius: 8px; }
-.login label { display: grid; gap: 4px; font-size: 14px; }
-.login input { padding: 8px; border: 1px solid #d9d9d9; border-radius: 6px; font: inherit; }
-.login .error { color: #cf1322; }
+.form-page { display: grid; gap: 16px; max-width: 420px; margin: 48px auto; padding: 24px; background: #fff; border-radius: 8px; }
+.form-page label, .form-page fieldset { display: grid; gap: 4px; font-size: 14px; }
+.form-page fieldset { gap: 12px; padding: 12px; border: 1px solid #d9d9d9; border-radius: 6px; }
+.form-page label.check { display: flex; align-items: center; gap: 8px; }
+.form-page small { color: #666; }
+.form-page input:not([type=checkbox]), .form-page textarea { padding: 8px; border: 1px solid #d9d9d9; border-radius: 6px; font: inherit; }
+.form-page .error { color: #cf1322; }
 
 .room-card { display: block; height: 100%; overflow: hidden; background: #fff; border-radius: 8px; color: inherit; text-decoration: none; }
 .room-card:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, .15); }

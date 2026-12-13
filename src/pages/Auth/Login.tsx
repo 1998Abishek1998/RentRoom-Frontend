@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { api } from '../../api'
 import { LOGIN_SUCCESS } from '../../redux/actions/Auth/actionTypes'
 
@@ -28,7 +28,7 @@ const Login = () => {
   }
 
   return (
-    <form className="login" onSubmit={onSubmit}>
+    <form className="form-page" onSubmit={onSubmit}>
       <h1>Login</h1>
       {error && <p role="alert" className="error">{error}</p>}
       <label>
@@ -40,6 +40,7 @@ const Login = () => {
         <input name="password" type="password" required autoComplete="current-password" />
       </label>
       <button className="btn primary" disabled={loading}>{loading ? 'Logging in…' : 'Log in'}</button>
+      <p>No account? <Link to="/signup">Sign up</Link></p>
     </form>
   )
 }
