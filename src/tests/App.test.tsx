@@ -35,3 +35,20 @@ test('asks Cloudinary for a resized image and leaves other URLs alone', () => {
     .toBe('https://res.cloudinary.com/demo/image/upload/w_360,c_limit,f_auto,q_auto/v1/room.jpg');
   expect(resized('https://example.com/upload/room.jpg', 360)).toBe('https://example.com/upload/room.jpg');
 });
+
+test('uploads a room photo to Cloudinary with the signed fields, then saves its URL on the room', async () => {
+  const { uploadRoomPhoto } = await import('../api');
+  const url = 'https://res.cloudinary.com/demo/image/upload/v1/rooms/5/a.jpg'
+  const fetch = vi.fn((target: string, _init?: RequestInit) =>
+    target === '/api/room/5/photo' ? json({ data: { uploadUrl: 'https://api.cloudinary.com/v1_1/demo/image/upload', fields: { folder: 'rooms/5', signature: 's' } } })
+    : target.startsWith('https://api.cloudinary.com') ? json({ secure_url: url })
+    : target === '/api/room/5' ? json({})
+    : json({ message: 'unexpected' }, 500))
+  vi.stubGlobal('fetch', fetch);
+
+  const file = new File(['x'], 'a.jpg', { type: 'image/jpeg' })
+  expect(await uploadRoomPhoto(5, file)).toBe(url);
+  const form = fetch.mock.calls[1][1]!.body as FormData
+  expect([form.get('folder'), form.get('signature'), form.get('file')]).toEqual(['rooms/5', 's', expect.any(File)]);
+  expect(fetch.mock.calls[2][1]).toEqual(expect.objectContaining({ method: 'PUT', body: JSON.stringify({ images: url }) }));
+});
