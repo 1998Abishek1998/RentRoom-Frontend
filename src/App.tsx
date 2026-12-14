@@ -1,8 +1,7 @@
 import React from 'react';
 import 'antd/dist/reset.css';
-import { RouterProvider } from 'react-router-dom';
-import router from './router';
+import AppRoutes from './router';
 
-const App: React.FC = () => <RouterProvider router={router} />
+const App: React.FC = () => <AppRoutes />
 
 export default App;

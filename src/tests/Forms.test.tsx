@@ -1,3 +1,4 @@
+import type React from 'react';
 import { test, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { Provider } from 'react-redux';
@@ -6,7 +7,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 const json = (data: unknown, status = 200) => Promise.resolve(new Response(JSON.stringify(data), { status }))
 const fill = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label, { exact: false }), { target: { value } })
 
-const renderAt = async (path: string, Page: () => JSX.Element) => {
+const renderAt = async (path: string, Page: () => React.JSX.Element) => {
   const { default: store } = await import('../store');
   const router = createMemoryRouter([{ path, element: <Page /> }, { path: '*', element: <p>went to {'somewhere'}</p> }], { initialEntries: [path] })
   render(<Provider store={store}><RouterProvider router={router} /></Provider>)

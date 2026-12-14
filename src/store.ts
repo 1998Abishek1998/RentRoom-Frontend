@@ -1,8 +1,8 @@
-import { configureStore } from '@reduxjs/toolkit'
+import { legacy_createStore as createStore } from 'redux'
 import  rootReducer  from './redux/reducers'
 import { useDispatch } from 'react-redux'
 
-const store = configureStore({reducer: rootReducer})
+const store = createStore(rootReducer)
 
 export type AppDispatch = typeof store.dispatch
 export const useAppDispatch: () => AppDispatch = useDispatch

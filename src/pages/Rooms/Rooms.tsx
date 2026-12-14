@@ -48,7 +48,7 @@ const Rooms = () => {
     <>
       <Input.Search placeholder="Search rooms by name" allowClear enterButton loading={loading} style={{ marginBottom: 16 }}
         onSearch={(value) => { setQuery(value); load(value) }} />
-      {error && <Alert type="error" message={error} style={{ marginBottom: 16 }} />}
+      {error && <Alert type="error" title={error} style={{ marginBottom: 16 }} />}
       {!loading && !error && rooms.length === 0 && <Empty description="No rooms found" />}
       <Row gutter={[16, 16]}>
         {rooms.map(room => (
