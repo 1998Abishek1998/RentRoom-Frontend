@@ -33,7 +33,7 @@ const RoomDetail = () => {
     return () => { current = false }
   }, [roomId])
 
-  if (error) return <Alert type="error" message={error} />
+  if (error) return <Alert type="error" title={error} />
   if (!room) return <Spin />
 
   return (
@@ -53,7 +53,7 @@ const RoomDetail = () => {
                   .catch(err => setUpload({ error: err.message }))
               }} />
           </label>
-          {upload.error && <Alert type="error" message={upload.error} />}
+          {upload.error && <Alert type="error" title={upload.error} />}
         </div>
       )}
       <Descriptions column={1} title={room.room_name ?? 'Room'} className="body">

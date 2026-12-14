@@ -21,14 +21,15 @@ test('sends a logged-out visitor from a room page to login, and back after loggi
   fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'secret12' } });
   fireEvent.submit(screen.getByLabelText('Password').closest('form')!);
 
-  // The API sends `token`; it must be saved and sent on the next request
-  expect(await screen.findByText('Sunny room')).toBeInTheDocument();
+  // The API sends `token`; it must be saved and sent on the next request.
+  // Long wait: the room page lazy-loads antd, and vitest's first antd import takes over a second
+  expect(await screen.findByText('Sunny room', {}, { timeout: 5000 })).toBeInTheDocument();
   expect(window.location.pathname).toBe('/rooms/5');
   expect(localStorage.getItem('accessToken')).toBe('"abc"');
   await waitFor(() => expect(fetch).toHaveBeenLastCalledWith('/api/room/5', expect.objectContaining({
     headers: expect.objectContaining({ authorization: 'Bearer abc' }),
   })));
-});
+}, 15000);
 
 test('asks Cloudinary for a resized image and leaves other URLs alone', () => {
   expect(resized('https://res.cloudinary.com/demo/image/upload/v1/room.jpg', 360))
